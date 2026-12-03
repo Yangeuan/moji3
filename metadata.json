@@ -1,0 +1,6 @@
+{
+  "name": "墨悟",
+  "description": "将 ChatGPT 与 DeepSeek 对话提炼为结构化笔记、思维脉络、SM-2 间隔复习卡片、随堂测验与费曼复述训练的深度研习应用",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

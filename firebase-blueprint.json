@@ -1,0 +1,456 @@
+{
+  "entities": {
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Distilled learning record derived from a ChatGPT, DeepSeek, or general AI conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this session."
+        },
+        "title": {
+          "type": "string",
+          "description": "Concise title of the study session (1-160 chars)."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["CHATGPT", "DEEPSEEK", "OTHER"],
+          "description": "Origin AI platform of the imported conversation."
+        },
+        "topic": {
+          "type": "string",
+          "description": "Primary subject or topic category (1-80 chars)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Core distilled takeaway paragraph (1-1200 chars)."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 concept tags."
+        },
+        "keyConcepts": {
+          "type": "array",
+          "description": "Up to 15 extracted key concepts with name, definition, importance, and analogy."
+        },
+        "feynmanRubrics": {
+          "type": "array",
+          "description": "Up to 10 Feynman teach-back check standards with conceptName, mustCoverPoints, jargonAvoidanceHint, and passingChecklist."
+        },
+        "noteSections": {
+          "type": "array",
+          "description": "Up to 20 structured note sections with heading, content, keyTakeaway, and codeOrFormula."
+        },
+        "mindNodes": {
+          "type": "array",
+          "description": "Up to 40 hierarchical mind-outline nodes with nodeId, parentId, title, detail, and level."
+        },
+        "followUpTrail": {
+          "type": "string",
+          "description": "Synthesis of how the learner's follow-up questions evolved during the chat."
+        },
+        "rawExcerpt": {
+          "type": "string",
+          "description": "Trimmed excerpt of the imported raw conversation for reference."
+        },
+        "cardCount": {
+          "type": "integer",
+          "description": "Count of flashcards generated for this session."
+        },
+        "quizCount": {
+          "type": "integer",
+          "description": "Count of quiz questions generated for this session."
+        },
+        "misconceptionCount": {
+          "type": "integer",
+          "description": "Count of misconception items extracted for this session."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on mutation."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "source",
+        "topic",
+        "summary",
+        "tags",
+        "noteSections",
+        "mindNodes",
+        "followUpTrail",
+        "rawExcerpt",
+        "cardCount",
+        "quizCount",
+        "misconceptionCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Spaced-repetition knowledge card with SM-2 scheduling metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Parent StudySession document ID."
+        },
+        "sessionTitle": {
+          "type": "string",
+          "description": "Cached parent session title."
+        },
+        "topic": {
+          "type": "string",
+          "description": "Subject tag for filtering."
+        },
+        "front": {
+          "type": "string",
+          "description": "Question or recall cue (1-600 chars)."
+        },
+        "back": {
+          "type": "string",
+          "description": "Precise answer or explanation (1-2000 chars)."
+        },
+        "hint": {
+          "type": "string",
+          "description": "Optional mnemonic or recall hint (0-400 chars)."
+        },
+        "easeFactor": {
+          "type": "number",
+          "description": "SM-2 ease factor between 1.3 and 3.5."
+        },
+        "intervalDays": {
+          "type": "integer",
+          "description": "Current SM-2 review interval in days."
+        },
+        "repetitions": {
+          "type": "integer",
+          "description": "Number of consecutive successful recalls."
+        },
+        "nextReviewAtMillis": {
+          "type": "integer",
+          "description": "Epoch milliseconds when card is next due."
+        },
+        "lastReviewedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp of most recent review."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "sessionId",
+        "sessionTitle",
+        "topic",
+        "front",
+        "back",
+        "hint",
+        "easeFactor",
+        "intervalDays",
+        "repetitions",
+        "nextReviewAtMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizQuestion": {
+      "title": "QuizQuestion",
+      "description": "Auto-generated active recall multiple-choice question with rationale.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Parent StudySession document ID."
+        },
+        "sessionTitle": {
+          "type": "string",
+          "description": "Cached parent session title."
+        },
+        "conceptTag": {
+          "type": "string",
+          "description": "Target concept tag."
+        },
+        "question": {
+          "type": "string",
+          "description": "Question stem (1-1000 chars)."
+        },
+        "options": {
+          "type": "array",
+          "description": "Between 2 and 6 answer options."
+        },
+        "correctIndex": {
+          "type": "integer",
+          "description": "Zero-based index of the correct option."
+        },
+        "explanation": {
+          "type": "string",
+          "description": "Detailed rationale explaining the correct choice."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["UNANSWERED", "CORRECT", "INCORRECT"],
+          "description": "Latest evaluation outcome."
+        },
+        "lastSelectedIndex": {
+          "type": "integer",
+          "description": "Last option index selected by the user (-1 if unanswered)."
+        },
+        "attemptCount": {
+          "type": "integer",
+          "description": "Number of times this question has been attempted."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "sessionId",
+        "sessionTitle",
+        "conceptTag",
+        "question",
+        "options",
+        "correctIndex",
+        "explanation",
+        "status",
+        "lastSelectedIndex",
+        "attemptCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MisconceptionItem": {
+      "title": "MisconceptionItem",
+      "description": "Tracked learner follow-up question, cognitive misconception, and corrected mental model.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Parent StudySession document ID."
+        },
+        "sessionTitle": {
+          "type": "string",
+          "description": "Cached parent session title."
+        },
+        "userQuestion": {
+          "type": "string",
+          "description": "Learner's original inquiry or follow-up question."
+        },
+        "trapSummary": {
+          "type": "string",
+          "description": "Identified misconception or blind spot."
+        },
+        "correction": {
+          "type": "string",
+          "description": "Accurate mental model and resolution."
+        },
+        "nextInquiry": {
+          "type": "string",
+          "description": "Suggested deeper follow-up prompt."
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "Whether the learner has marked this misconception as conquered."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "sessionId",
+        "sessionTitle",
+        "userQuestion",
+        "trapSummary",
+        "correction",
+        "nextInquiry",
+        "resolved",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FeynmanAttempt": {
+      "title": "FeynmanAttempt",
+      "description": "Learner's own-words explanation of a concept and Gemini AI structured evaluation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Optional associated StudySession document ID (empty string if standalone)."
+        },
+        "conceptTitle": {
+          "type": "string",
+          "description": "Concept being taught back."
+        },
+        "userExplanation": {
+          "type": "string",
+          "description": "User's Feynman-style explanation in plain words."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Clarity and accuracy score from 0 to 100."
+        },
+        "strengths": {
+          "type": "array",
+          "description": "Up to 10 highlighted strengths."
+        },
+        "gaps": {
+          "type": "array",
+          "description": "Up to 10 detected logical gaps or blind spots."
+        },
+        "refinedModelAnswer": {
+          "type": "string",
+          "description": "Concise refined model explanation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "sessionId",
+        "conceptTitle",
+        "userExplanation",
+        "score",
+        "strengths",
+        "gaps",
+        "refinedModelAnswer",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyStudyLog": {
+      "title": "DailyStudyLog",
+      "description": "Daily aggregated learning activity counts for the 30-day study heatmap.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Date key in yyyy-MM-dd format."
+        },
+        "activityCount": {
+          "type": "integer",
+          "description": "Total learning actions completed on this day."
+        },
+        "reviewCount": {
+          "type": "integer",
+          "description": "Flashcard reviews completed on this day."
+        },
+        "quizCount": {
+          "type": "integer",
+          "description": "Quiz answers submitted on this day."
+        },
+        "feynmanCount": {
+          "type": "integer",
+          "description": "Feynman teach-back evaluations completed on this day."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "activityCount",
+        "reviewCount",
+        "quizCount",
+        "feynmanCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "User-isolated distilled AI conversation sessions."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/Flashcard" },
+      "description": "User-isolated SM-2 spaced repetition flashcards."
+    },
+    "/users/{userId}/quizQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/QuizQuestion" },
+      "description": "User-isolated active recall quiz questions."
+    },
+    "/users/{userId}/misconceptions/{misconceptionId}": {
+      "schema": { "$ref": "#/entities/MisconceptionItem" },
+      "description": "User-isolated follow-up reflections and misconception records."
+    },
+    "/users/{userId}/feynmanAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/FeynmanAttempt" },
+      "description": "User-isolated Feynman teach-back evaluation logs."
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyStudyLog" },
+      "description": "User-isolated daily learning activity counters for the 30-day heatmap."
+    }
+  }
+}

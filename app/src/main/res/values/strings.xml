@@ -1,0 +1,57 @@
+<resources>
+    <string name="app_name">墨悟</string>
+    <string name="app_tagline">把与 AI 的灵光对话，沉淀为自己的真知</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">研习台</string>
+    <string name="nav_library">文库</string>
+    <string name="nav_practice">练习</string>
+    <string name="nav_profile">档案</string>
+
+    <!-- Auth -->
+    <string name="auth_title">墨悟 · 对话研习室</string>
+    <string name="auth_subtitle">导入 ChatGPT 与 DeepSeek 对话，自动提炼结构化笔记、思维脉络、间隔复习卡片与费曼复述检验。</string>
+    <string name="auth_sign_in_google">使用 Google 账号登录</string>
+    <string name="auth_sync_notice">使用 Google 账号同步个人知识库，换机不丢失。</string>
+    <string name="auth_feature_notes">结构笔记与思维脉络</string>
+    <string name="auth_feature_cards">SM-2 间隔复习卡片</string>
+    <string name="auth_feature_feynman">测验与费曼复述评分</string>
+    <string name="auth_feature_traps">追问轨迹与误区纠偏</string>
+
+    <!-- Actions & Common -->
+    <string name="action_import">导入对话</string>
+    <string name="action_start_review">开始今日复习</string>
+    <string name="action_retry">重试</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_save">保存</string>
+    <string name="action_delete">删除</string>
+    <string name="action_back">返回</string>
+    <string name="action_sign_out">退出登录</string>
+
+    <!-- Import -->
+    <string name="import_title">导入 AI 对话</string>
+    <string name="import_paste_label">粘贴 ChatGPT / DeepSeek 聊天内容</string>
+    <string name="import_paste_placeholder">在此粘贴完整对话，或从 ChatGPT / DeepSeek 直接「分享到墨悟」…</string>
+    <string name="import_file_button">导入 JSON / MD 文件</string>
+    <string name="import_distill_button">开始 AI 研习提炼</string>
+    <string name="import_source_chatgpt">ChatGPT</string>
+    <string name="import_source_deepseek">DeepSeek</string>
+    <string name="import_source_other">通用对话</string>
+    <string name="share_receiver_label">墨悟 · 存入并分析</string>
+    <string name="process_text_label">用墨悟分析</string>
+
+    <!-- Detail Tabs -->
+    <string name="tab_notes">结构笔记</string>
+    <string name="tab_mindmap">思维脉络</string>
+    <string name="tab_cards">知识卡片</string>
+    <string name="tab_misconceptions">追问与误区</string>
+
+    <!-- Practice Modes -->
+    <string name="practice_flashcards">间隔复习</string>
+    <string name="practice_quiz">随堂测验</string>
+    <string name="practice_feynman">费曼复述</string>
+
+    <!-- Home Screen Widget -->
+    <string name="widget_review_label">墨悟 · 每日复习卡</string>
+    <string name="widget_review_description">在手机桌面随时查看今日待复习卡片、连续研习天数并翻面自测</string>
+</resources>
